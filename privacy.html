@@ -42,7 +42,9 @@
 
 <h2>One network request, for the ad list, and you can switch it off</h2>
 <p>Every 4 days the extension downloads the public EasyList filter list from <code>easylist.to</code>
-(or, if that fails, the same file from <code>raw.githubusercontent.com</code>). It is a plain download
+(or, if that fails, the same file from <code>raw.githubusercontent.com</code>). EasyList doesn't sign its lists,
+so instead BunnyBlock accepts a download only over HTTPS, only up to a size limit, and never if it is older than
+the list already installed. It is a plain download
 of a public file: no cookies, no referrer, no identifiers, and nothing about the sites you visit is sent.
 Like any download, the server sees your IP address and browser version. Turn it off under
 Settings › Ad network list › "Keep the list up to date"; the extension then uses the copy bundled with each release.</p>
@@ -73,12 +75,28 @@ content, and stores nothing.</p>
 tells the extension's background which site it is on; the site name is looked up in memory and immediately
 forgotten. The notification guard only checks whether you just clicked something; it doesn't read the page.</p>
 
+<h2>Blocked popup addresses</h2>
+<p>When a popup is blocked, its address stays in that page's memory so the bunny balloon can offer "Open it".
+It is passed to the extension only if you click that button, used to open the tab, and then forgotten.</p>
+
+<h2>Blocked-items log and statistics</h2>
+<p>BunnyBlock keeps a log of what it blocked (time, type, site, reason and, for popups, the address), so you can
+check its work. The log is held in session storage, in memory, erased when the browser closes, capped at 200
+entries, and can be switched off or cleared on the log page. The statistics are daily counts of popups, overlays,
+prompts and skipped video ads, with no sites or addresses, kept for 60 days plus an all-time total. Neither is
+ever sent anywhere.</p>
+
+<h2>Reporting a problem</h2>
+<p>"Report a problem" and "Report" open an email in your own mail app, addressed to the developers and pre-filled
+with the site name and BunnyBlock's version and mode. Nothing is sent unless you send that email yourself.</p>
+
 <h2>Ads in streaming video</h2>
-<p>On the supported video site, the ad skipper looks only at the video player: whether it is showing an ad,
-and the ad's length. It doesn't read what you watch or search for, and stores and sends nothing.</p>
+<p>On the supported video site, the ad skipper looks only at the video player: whether it is showing an ad
+(its ad marker, "Sponsored" label or Skip button) and the ad's length. It doesn't read what you watch or search for, and stores and sends nothing.</p>
 
 <h2>What is stored, and where</h2>
-<p>Your settings (the on/off switches and the list of sites where you allow popups) and the downloaded
+<p>Your settings (the on/off switches, the mode, the lists of sites where you allow popups or turn BunnyBlock off,
+and any pauses you started) and the downloaded
 ad-domain list live in your browser's local extension storage. The per-tab "blocked" counter is kept in
 memory and session storage and is erased when the tab closes. Removing the extension deletes all of it.</p>
 
