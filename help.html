@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BunnyBlock help</title>
+<meta name="description" content="How to install and use BunnyBlock, the popup blocker that collects no data.">
+<!-- User guide for BunnyBlock 0.8. A static page: no scripts, no trackers, no web fonts.
+     All pictures are inline SVG drawn for this page. Source: docs/help.html in the main repo. -->
+<style>
+  :root { --bg: #ffffff; --fg: #1d1b26; --muted: #5b5670; --accent: #6d3fd1; --rule: #e4e0f0;
+          --soft: #f5f0ff; --pink: #fce7f3; --pink-ink: #9d174d; --card: #ffffff; --code: #f3f0fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16141d; --fg: #ece9f5; --muted: #a9a3bd; --accent: #b79bff; --rule: #2d2938;
+            --soft: #221d31; --pink: #3a1f31; --pink-ink: #f9a8d4; --card: #1c1926; --code: #2a2538; }
+  }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+  body { margin: 0 auto; max-width: 46rem; padding: 2rem 16px 4rem; color: var(--fg); background: var(--bg);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1 { font-size: 1.9rem; margin: 0 0 .25rem; line-height: 1.2; }
+  h2 { font-size: 1.3rem; margin: 0 0 .5rem; display: flex; align-items: center; gap: .6rem; line-height: 1.3; }
+  h2 svg { flex: none; }
+  h3 { font-size: 1.05rem; margin: 1.25rem 0 .25rem; }
+  p { margin: .4rem 0 0; }
+  ul, ol { margin: .4rem 0 0; padding-left: 1.4rem; }
+  li { margin: .2rem 0; }
+  a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  code, kbd { font: .9em ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--code);
+              padding: .05em .35em; border-radius: 5px; }
+  pre { background: var(--code); padding: .75rem 1rem; border-radius: 10px; overflow-x: auto; margin: .6rem 0 0; }
+  pre code { background: none; padding: 0; }
+  strong { font-weight: 650; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--accent); color: #fff; padding: .5rem 1rem;
+          border-radius: 0 0 8px 8px; }
+  .skip:focus { left: 16px; }
+
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center;
+          background: var(--soft); border-radius: 24px; padding: 1.5rem 1.5rem 1.25rem; }
+  .hero .lead { font-size: 1.1rem; margin-top: .5rem; }
+  .hero svg { width: 150px; height: auto; }
+  @media (max-width: 520px) { .hero { grid-template-columns: 1fr; } .hero svg { width: 120px; margin: 0 auto; grid-row: 1; } }
+  .float { animation: float 4s ease-in-out infinite; transform-origin: center; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+
+  nav.toc { margin: 1.5rem 0 0; }
+  nav.toc ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .4rem; }
+  nav.toc a { display: block; padding: .45rem .75rem; border: 1px solid var(--rule); border-radius: 999px;
+              text-decoration: none; color: var(--fg); background: var(--card); }
+  nav.toc a:hover { border-color: var(--accent); color: var(--accent); }
+
+  section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px dashed var(--rule); }
+  .tip { display: flex; gap: .75rem; align-items: flex-start; background: var(--pink); color: var(--fg);
+         border-radius: 16px; padding: .75rem 1rem; margin: .9rem 0 0; }
+  .tip svg { flex: none; margin-top: .15rem; }
+  .tip p { margin: 0; }
+  .tip strong { color: var(--pink-ink); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; margin-top: .75rem; }
+  .card { border: 1px solid var(--rule); border-radius: 18px; padding: .9rem 1rem; background: var(--card); }
+  .card h3 { margin: .35rem 0 .2rem; display: flex; align-items: center; gap: .4rem; }
+  .card p { font-size: .95rem; }
+  .pill { display: inline-block; font-size: .75rem; font-weight: 650; letter-spacing: .02em;
+          background: var(--accent); color: var(--bg); border-radius: 999px; padding: .05rem .55rem; }
+
+  /* Picture of the bunny balloon, drawn with HTML so its words are real text. */
+  .demo { position: relative; border: 1px solid var(--rule); border-radius: 18px; background: var(--soft);
+          min-height: 9.5rem; margin-top: .9rem; overflow: hidden; }
+  .demo .page { position: absolute; inset: 14px 14px auto 14px; display: grid; gap: 8px; }
+  .demo .page i { display: block; height: 9px; border-radius: 5px; background: var(--rule); }
+  .demo .page i:nth-child(2) { width: 80%; } .demo .page i:nth-child(3) { width: 60%; }
+  .balloon { position: absolute; right: 14px; bottom: 14px; display: flex; gap: .6rem; align-items: center;
+             background: #ffffff; color: #1d1b26; border-radius: 16px; padding: .6rem .8rem;
+             box-shadow: 0 6px 20px rgba(46,16,101,.18); font-size: .9rem; max-width: calc(100% - 28px); }
+  .balloon b { display: block; }
+  .balloon .btns { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .3rem; }
+  .balloon span.b { border: 1px solid #c4b5fd; border-radius: 999px; padding: .05rem .6rem; font-size: .8rem; color: #5b21b6; }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+
+  dl.steps { margin: .5rem 0 0; }
+  details { border: 1px solid var(--rule); border-radius: 14px; padding: .6rem .9rem; margin-top: .6rem; background: var(--card); }
+  details[open] { background: var(--soft); }
+  summary { cursor: pointer; font-weight: 650; }
+  summary::marker { color: var(--accent); }
+  details > *:not(summary) { margin-top: .5rem; }
+
+  table { border-collapse: collapse; width: 100%; margin-top: .6rem; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 650; }
+  .table-wrap { overflow-x: auto; }
+
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem;
+           display: flex; gap: 1rem; align-items: center; }
+  footer p { margin: 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+
+<!-- Reusable drawings. Every use is decorative (aria-hidden) unless it says otherwise. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bunny" viewBox="0 0 64 64">
+      <path fill="#6d28d9" d="M14 3h36a11 11 0 0 1 11 11v28a11 11 0 0 1-11 11H25l-12 9 2-9h-1A11 11 0 0 1 3 42V14A11 11 0 0 1 14 3z"/>
+      <g fill="#fff">
+        <ellipse cx="24.5" cy="17" rx="5" ry="11.5" transform="rotate(-14 24.5 17)"/>
+        <ellipse cx="39.5" cy="17" rx="5" ry="11.5" transform="rotate(14 39.5 17)"/>
+        <ellipse cx="32" cy="34.5" rx="14" ry="12.5"/>
+      </g>
+      <g fill="#f9a8d4">
+        <ellipse cx="24.5" cy="17.5" rx="2.2" ry="7.5" transform="rotate(-14 24.5 17.5)"/>
+        <ellipse cx="39.5" cy="17.5" rx="2.2" ry="7.5" transform="rotate(14 39.5 17.5)"/>
+      </g>
+      <circle cx="26.5" cy="33" r="2.3" fill="#2e1065"/>
+      <circle cx="37.5" cy="33" r="2.3" fill="#2e1065"/>
+      <path d="M29.6 38.2h4.8L32 41z" fill="#ec4899"/>
+      <circle cx="22.5" cy="38.5" r="2" fill="#fbcfe8"/>
+      <circle cx="41.5" cy="38.5" r="2" fill="#fbcfe8"/>
+    </symbol>
+    <!-- A little bunny head, no balloon, for tips. -->
+    <symbol id="head" viewBox="0 0 40 40">
+      <ellipse cx="13" cy="11" rx="4.2" ry="10" transform="rotate(-12 13 11)" fill="#fff" stroke="#c4b5fd" stroke-width="1.2"/>
+      <ellipse cx="27" cy="11" rx="4.2" ry="10" transform="rotate(12 27 11)" fill="#fff" stroke="#c4b5fd" stroke-width="1.2"/>
+      <ellipse cx="13" cy="11.5" rx="1.8" ry="6.5" transform="rotate(-12 13 11.5)" fill="#f9a8d4"/>
+      <ellipse cx="27" cy="11.5" rx="1.8" ry="6.5" transform="rotate(12 27 11.5)" fill="#f9a8d4"/>
+      <ellipse cx="20" cy="27" rx="12" ry="10.5" fill="#fff" stroke="#c4b5fd" stroke-width="1.2"/>
+      <circle cx="15.5" cy="26" r="1.9" fill="#2e1065"/><circle cx="24.5" cy="26" r="1.9" fill="#2e1065"/>
+      <path d="M18 30.2h4L20 32.6z" fill="#ec4899"/>
+      <circle cx="12" cy="30" r="1.7" fill="#fbcfe8"/><circle cx="28" cy="30" r="1.7" fill="#fbcfe8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div>
+    <h1>BunnyBlock help</h1>
+    <p class="lead">Hi! I'm the BunnyBlock bunny. I stop popups, sneaky new tabs and ad layers that cover the page,
+    and I never collect anything about you. Here's how to get the most out of me.</p>
+    <p>Guide for BunnyBlock 0.8. Read the <a href="privacy.html">privacy policy</a>, or
+    <a href="index.html">go to the home page</a>.</p>
+  </div>
+  <svg viewBox="0 0 160 170" role="img" aria-labelledby="heroTitle">
+    <title id="heroTitle">The BunnyBlock bunny floating inside a violet speech balloon, with two small balloons and a sparkle</title>
+    <g class="float">
+      <use href="#bunny" x="20" y="18" width="120" height="120"/>
+    </g>
+    <g opacity=".9">
+      <ellipse cx="18" cy="40" rx="10" ry="12" fill="#f9a8d4"/><path d="M18 52v22" stroke="#c4b5fd" stroke-width="1.5" fill="none"/>
+      <ellipse cx="146" cy="104" rx="8" ry="10" fill="#c4b5fd"/><path d="M146 114v20" stroke="#f9a8d4" stroke-width="1.5" fill="none"/>
+    </g>
+    <path d="M136 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fbbf24"/>
+    <path d="M30 148l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#f9a8d4"/>
+  </svg>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <ol>
+    <li><a href="#install">Install BunnyBlock</a></li>
+    <li><a href="#balloon">The bunny balloon</a></li>
+    <li><a href="#toolbar">The toolbar menu</a></li>
+    <li><a href="#modes">Strict, Balanced, Permissive</a></li>
+    <li><a href="#pause">Pause or turn off</a></li>
+    <li><a href="#notifications">Notification requests</a></li>
+    <li><a href="#annoyances">Annoyance filters</a></li>
+    <li><a href="#video">Ads in streaming video</a></li>
+    <li><a href="#log">Log and statistics</a></li>
+    <li><a href="#report">Report a mistake</a></li>
+    <li><a href="#rules">Your own filter rules</a></li>
+    <li><a href="#backup">Back up and restore</a></li>
+    <li><a href="#admins">For IT admins</a></li>
+    <li><a href="#faq">Questions and fixes</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<section id="install" aria-labelledby="h-install">
+  <h2 id="h-install"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Install BunnyBlock</h2>
+  <p>BunnyBlock works in Chrome, Edge, Brave, Opera and Vivaldi on a computer, and in Firefox on a computer
+  or an Android phone. Once BunnyBlock is in your browser's add-on store, installing is one click:
+  open its store page and choose <strong>Add to Chrome</strong> (or <strong>Add to Firefox</strong>).
+  Until then, testers install a test build that the developers send them.</p>
+
+  <details>
+    <summary>Chrome, Edge, Brave, Opera or Vivaldi (test build)</summary>
+    <ol>
+      <li>Unzip the file you were sent (for example <code>bunnyblock-chromium-0.8.0.zip</code>) into a folder you'll keep.
+        The browser loads BunnyBlock from that folder, so don't delete or move it.</li>
+      <li>Type <code>chrome://extensions</code> in the address bar (Edge: <code>edge://extensions</code>,
+        Brave: <code>brave://extensions</code>, and so on).</li>
+      <li>Turn on <strong>Developer mode</strong>.</li>
+      <li>Click <strong>Load unpacked</strong> and pick the folder.</li>
+      <li>Click the puzzle-piece icon in the toolbar and pin BunnyBlock so the bunny is always in view.</li>
+    </ol>
+    <p>Chrome may say "Disable developer mode extensions" when it starts. That's normal for test builds: close the notice.</p>
+  </details>
+
+  <details>
+    <summary>Firefox on a computer (test build)</summary>
+    <ol>
+      <li>Type <code>about:debugging#/runtime/this-firefox</code> in the address bar.</li>
+      <li>Click <strong>Load Temporary Add-on…</strong> and choose the zip file you were sent.</li>
+      <li>A settings tab opens asking for website access. Click <strong>Allow on all websites</strong> and accept.
+        BunnyBlock needs this to stop popups inside pages.</li>
+      <li>Pin BunnyBlock from the puzzle-piece icon.</li>
+    </ol>
+    <p>A temporary add-on goes away when Firefox restarts. A build signed by Mozilla (a <code>.xpi</code> file) stays installed:
+    open it in Firefox, or drag it into a Firefox window.</p>
+  </details>
+
+  <details>
+    <summary>Firefox on an Android phone (test build)</summary>
+    <p>Firefox for Android 128 or newer is the only phone browser that can run BunnyBlock. Chrome for Android doesn't take extensions.</p>
+    <ol>
+      <li>Install <strong>Firefox Nightly</strong> from Google Play.</li>
+      <li>Type <code>about:config</code> in its address bar, find <code>xpinstall.signatures.required</code> and set it to <strong>false</strong>.
+        Only install files you trust after doing this.</li>
+      <li>Open ⋮ › <strong>Settings</strong> › <strong>About Firefox Nightly</strong> and tap the logo five times.</li>
+      <li>Copy the BunnyBlock zip to the phone and rename it so it ends in <code>.xpi</code>.</li>
+      <li>In <strong>Settings</strong>, tap <strong>Install add-on from file</strong> and pick it.</li>
+      <li>Find BunnyBlock under ⋮ › <strong>Extensions</strong>. Its menu is the same as the toolbar menu on a computer.</li>
+    </ol>
+  </details>
+
+  <div class="tip"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#head"/></svg>
+    <p><strong>Is it working?</strong> Open any website and click the bunny. You should see the site's name,
+    a "blocked on this page" counter and a <strong>Protect this site</strong> switch.</p></div>
+</section>
+
+<section id="balloon" aria-labelledby="h-balloon">
+  <h2 id="h-balloon"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>The bunny balloon (and the beep)</h2>
+  <p>When BunnyBlock stops a popup, the unwanted tab is closed quietly, a small bunny balloon pops up in the
+  bottom corner of the page for a few seconds, and you hear a soft beep. The bunny icon in your toolbar also
+  counts how many things it blocked on the page.</p>
+
+  <figure>
+    <div class="demo" aria-hidden="true">
+      <div class="page"><i></i><i></i><i></i></div>
+      <div class="balloon">
+        <svg width="34" height="34" focusable="false"><use href="#bunny"/></svg>
+        <div><b>Popup blocked</b>
+          <div class="btns"><span class="b">Open it</span><span class="b">Always allow here</span></div></div>
+      </div>
+    </div>
+    <figcaption>The bunny balloon in the corner of a page, with its "Open it" and "Always allow here" buttons.</figcaption>
+  </figure>
+
+  <h3>Wanted that popup after all?</h3>
+  <ul>
+    <li><strong>Open it</strong> opens the blocked popup this one time.</li>
+    <li><strong>Always allow here</strong> opens it and lets this site open popups from now on. The site is added to
+      <em>Sites where popups are allowed</em> in Settings, where you can remove it again.</li>
+  </ul>
+  <p>Sometimes a popup is stopped before it even starts, because it came from a known ad network. Then you'll see a
+  page that says "BunnyBlock blocked an ad page" instead, with a <strong>Go back</strong> button.</p>
+
+  <h3>Make it quieter, or show more</h3>
+  <p>In Settings › <strong>Appearance</strong> you can switch off the balloon, the beep, or both.
+  You can also switch on <strong>Show what was removed from a page</strong>: BunnyBlock then outlines invisible
+  click traps with a dashed line, and when it removes an ad layer the balloon says "Ad overlay removed" with an
+  <strong>Undo</strong> button, in case it was something you needed.</p>
+</section>
+
+<section id="toolbar" aria-labelledby="h-toolbar">
+  <h2 id="h-toolbar"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>The toolbar menu</h2>
+  <p>Click the bunny in your toolbar to see what's happening on the page you're on:</p>
+  <ul>
+    <li><strong>On / Off</strong> at the top turns BunnyBlock on or off on every site.</li>
+    <li><strong>Protect this site</strong> turns all protection off (or back on) for just this site.</li>
+    <li><strong>Allow popups on this site</strong> lets the site open new tabs while everything else stays protected.</li>
+    <li><strong>Allow notification requests</strong> lets the site ask to send you notifications.</li>
+    <li><strong>Pause here</strong> for <strong>1 hour</strong> or <strong>Until tab closes</strong>.</li>
+    <li><strong>Mode</strong>: Strict, Balanced or Permissive (see the next part).</li>
+    <li>Links to <strong>Settings</strong>, <strong>Log and stats</strong>, <strong>Report a problem</strong> and this <strong>Help</strong> page.</li>
+  </ul>
+  <p>Some changes need the page to reload. When they do, a <strong>Reload page to apply</strong> button appears.</p>
+</section>
+
+<section id="modes" aria-labelledby="h-modes">
+  <h2 id="h-modes"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Strict, Balanced or Permissive</h2>
+  <p>The mode says how hard BunnyBlock tries. Pick it in the toolbar menu or in Settings › Detection.
+  It applies the next time a page loads.</p>
+  <div class="cards">
+    <div class="card">
+      <svg width="76" height="58" viewBox="0 0 58 44" aria-hidden="true" focusable="false">
+        <path d="M29 3l16 6v11c0 10-7 18-16 21C20 38 13 30 13 20V9z" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+        <use href="#head" x="16" y="9" width="26" height="26"/>
+      </svg>
+      <h3>Strict</h3>
+      <p>Only real links and buttons may open new tabs. Removes more overlays and every notification request.
+      A few sites may need <strong>Open it</strong> on the balloon now and then.</p>
+    </div>
+    <div class="card">
+      <svg width="76" height="58" viewBox="0 0 58 44" aria-hidden="true" focusable="false">
+        <circle cx="29" cy="22" r="19" fill="#ede9fe"/>
+        <use href="#head" x="16" y="7" width="26" height="30"/>
+        <path d="M45 6l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fbbf24"/>
+      </svg>
+      <h3>Balanced <span class="pill">Recommended</span></h3>
+      <p>Stops popups and ad overlays while keeping sign-in and payment windows working. This is the starting mode.</p>
+    </div>
+    <div class="card">
+      <svg width="76" height="58" viewBox="0 0 58 44" aria-hidden="true" focusable="false">
+        <ellipse cx="29" cy="36" rx="22" ry="6" fill="#fce7f3"/>
+        <use href="#head" x="15" y="8" width="28" height="28"/>
+        <text x="46" y="14" font-size="10" fill="#6d28d9" font-family="system-ui">z</text>
+        <text x="51" y="7" font-size="8" fill="#6d28d9" font-family="system-ui">z</text>
+      </svg>
+      <h3>Permissive</h3>
+      <p>Any click may open a new tab, and only invisible click traps are removed. Known ad networks are still blocked.</p>
+    </div>
+  </div>
+  <div class="tip"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#head"/></svg>
+    <p><strong>One pesky site?</strong> Keep Balanced everywhere and tick <strong>Always use Strict on this site</strong>
+    in the toolbar menu just for that site.</p></div>
+</section>
+
+<section id="pause" aria-labelledby="h-pause">
+  <h2 id="h-pause"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Pause, or turn BunnyBlock off</h2>
+  <p>If a site stops working properly, you can step BunnyBlock back a little at a time:</p>
+  <ol>
+    <li><strong>Pause here</strong> in the toolbar menu, for 1 hour or until you close the tab. A pause ends by itself,
+      or click <strong>Resume</strong>. Settings › Lists › <em>Paused sites</em> shows every pause.</li>
+    <li><strong>Protect this site</strong> off, to turn BunnyBlock off on that site for good. It goes on the list
+      <em>Sites where BunnyBlock is off</em> in Settings.</li>
+    <li><strong>On / Off</strong> at the top of the menu, to stop all blocking everywhere. Your settings are kept,
+      and the toolbar icon shows "off".</li>
+  </ol>
+</section>
+
+<section id="notifications" aria-labelledby="h-notifications">
+  <h2 id="h-notifications"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>"Allow notifications?" requests</h2>
+  <p>Lots of sites ask to send you notifications the moment you arrive. BunnyBlock hides those requests:
+  in Balanced and Permissive a site may only ask right after you click something on it, and in Strict it may never ask.</p>
+  <p>For sites whose notifications you actually want (your email or chat, say), switch on
+  <strong>Allow notification requests</strong> in the toolbar menu, or add the site under Settings › Lists ›
+  <em>Sites that may ask to send notifications</em>. Those sites may ask even in Strict mode.</p>
+</section>
+
+<section id="annoyances" aria-labelledby="h-annoyances">
+  <h2 id="h-annoyances"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Annoyance filters</h2>
+  <p>Many popups aren't ads at all. Settings › Detection › <strong>Annoyance filters</strong> has a switch for each kind:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Filter</th><th scope="col">What it hides</th><th scope="col">Starts</th></tr></thead>
+    <tbody>
+      <tr><td>Popup overlays and sign-in prompts</td><td>Pop-up boxes and "sign in with" prompts that aren't ads</td><td>On</td></tr>
+      <tr><td>Notification prompts</td><td>"Allow notifications?" requests and push sign-up boxes</td><td>On</td></tr>
+      <tr><td>Cookie notices</td><td>Cookie banners. Hiding one isn't the same as saying no: the site keeps its default.</td><td>Off</td></tr>
+      <tr><td>"Open in app" banners</td><td>Banners pushing you to download a site's app</td><td>Off</td></tr>
+      <tr><td>Chat bubbles and newsletter boxes</td><td>Floating support-chat buttons and slide-up sign-up boxes</td><td>Off</td></tr>
+    </tbody>
+  </table></div>
+  <p>Turn on only the ones you want. Each extra filter adds a small chance that a button goes missing on an unusual
+  site. If that happens, switch <strong>Protect this site</strong> off for that site.</p>
+</section>
+
+<section id="video" aria-labelledby="h-video">
+  <h2 id="h-video"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Ads in streaming video</h2>
+  <p>With <strong>Block ads in streaming video</strong> on (Settings › Detection), BunnyBlock mutes video ads on the
+  largest video-sharing site and its players on other sites, skips to their end and presses Skip for you, then
+  turns the sound back on. It also hides banner, feed and search ads there. It works quietly: no balloon or beep.</p>
+  <p>You may still see an ad for a moment. Video sites change their players often, so this can stop working
+  until the next BunnyBlock update. If it does, please <a href="#report">tell us</a>.</p>
+</section>
+
+<section id="log" aria-labelledby="h-log">
+  <h2 id="h-log"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>The log and statistics</h2>
+  <p>Click <strong>Log and stats</strong> in the toolbar menu to see what BunnyBlock did:</p>
+  <ul>
+    <li><strong>Statistics</strong>: how many popups, overlays, prompts and video ads were stopped each day.
+      Just numbers, with no sites or addresses. <strong>Reset statistics</strong> clears them.</li>
+    <li><strong>Blocked items</strong>: the newest 200 things blocked, with the time, what it was, the site and why.
+      It's erased when you close the browser. You can clear it, or switch the log off.</li>
+  </ul>
+  <p>Both stay on your device and are never sent anywhere.</p>
+</section>
+
+<section id="report" aria-labelledby="h-report">
+  <h2 id="h-report"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Report a mistake</h2>
+  <p>Did BunnyBlock block something it shouldn't have, or miss a popup? We'd love to know.</p>
+  <ul>
+    <li><strong>Report a problem</strong> in the toolbar menu, or <strong>Report</strong> next to an item in the log,
+      or <strong>Something wasn't blocked?</strong> on the log page.</li>
+    <li>Each one opens an email in your own mail app with the site's name, BunnyBlock's version and your mode filled in.
+      You can read and change it before you send it, and nothing is sent unless you do.</li>
+    <li>Or write to <a href="mailto:emailbunnyblock@gmail.com">emailbunnyblock@gmail.com</a> yourself.</li>
+  </ul>
+</section>
+
+<section id="rules" aria-labelledby="h-rules">
+  <h2 id="h-rules"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Your own filter rules</h2>
+  <p>For keen tinkerers: Settings › Advanced › <strong>My filter rules</strong> takes one rule per line, in the same
+  style as uBlock Origin and AdGuard. Click <strong>Save rules</strong>, and any line BunnyBlock doesn't understand
+  is listed with its line number so you can fix it.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Write</th><th scope="col">To</th></tr></thead>
+    <tbody>
+      <tr><td><code>||ads.example.com^</code></td><td>Block a site and everything under it</td></tr>
+      <tr><td><code>||example.com/ads/*</code></td><td>Block addresses that start like this</td></tr>
+      <tr><td><code>||pop.example.net^$popup</code></td><td>Stop a site opening as a popup or new tab</td></tr>
+      <tr><td><code>@@||cdn.example.com^</code></td><td>Never block this site</td></tr>
+      <tr><td><code>##.sticky-promo</code></td><td>Hide matching parts of every page</td></tr>
+      <tr><td><code>example.com##.newsletter-modal</code></td><td>Hide matching parts on one site only</td></tr>
+      <tr><td><code>! a note to myself</code></td><td>A comment, which is ignored</td></tr>
+    </tbody>
+  </table></div>
+  <p>You can add options after a <code>$</code>: <code>third-party</code>, <code>first-party</code>,
+  <code>domain=a.com|~b.com</code>, and the kinds of file <code>script</code>, <code>image</code>,
+  <code>stylesheet</code>, <code>xhr</code>, <code>subdocument</code>, <code>media</code>, <code>font</code>,
+  <code>websocket</code> and <code>ping</code>. For example: <code>||tracker.example^$third-party,script</code>.</p>
+  <p>Fancier rules (regular expressions, scriptlets, <code>#@#</code>) aren't supported. You can have up to
+  1,000 blocking rules and 2,000 hiding rules.</p>
+</section>
+
+<section id="backup" aria-labelledby="h-backup">
+  <h2 id="h-backup"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Back up and restore your settings</h2>
+  <p>Settings › Advanced › <strong>Back up and restore</strong>:</p>
+  <ul>
+    <li><strong>Export settings</strong> saves your switches, mode, site lists and filter rules to a small file.</li>
+    <li><strong>Import settings…</strong> loads them from such a file, for example on another computer.</li>
+  </ul>
+  <p>Pauses and the log aren't included.</p>
+</section>
+
+<section id="admins" aria-labelledby="h-admins">
+  <h2 id="h-admins"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>For IT admins</h2>
+  <p>Organisations can set BunnyBlock up for everyone through Chrome or Edge extension policy. Admin entries are
+  <em>added</em> to each person's own lists and show as "Set by your administrator". A mode set by policy is used on every site.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Policy</th><th scope="col">Type</th><th scope="col">Effect</th></tr></thead>
+    <tbody>
+      <tr><td><code>allowlist</code></td><td>list of sites</td><td>BunnyBlock is off on these sites</td></tr>
+      <tr><td><code>popupAllowlist</code></td><td>list of sites</td><td>New tabs and popups may open; other protection stays on</td></tr>
+      <tr><td><code>notifyAllowlist</code></td><td>list of sites</td><td>May ask to send notifications</td></tr>
+      <tr><td><code>strictSites</code></td><td>list of sites</td><td>Always use Strict mode</td></tr>
+      <tr><td><code>mode</code></td><td><code>strict</code>, <code>balanced</code> or <code>permissive</code></td><td>Mode for every site</td></tr>
+      <tr><td><code>customRules</code></td><td>text, one rule per line</td><td>Filter rules, applied before each person's own</td></tr>
+    </tbody>
+  </table></div>
+  <p>A site also covers its subdomains. On Windows, for example (replace <code>EXTENSION_ID</code> with BunnyBlock's ID;
+  for Edge use <code>Software\Policies\Microsoft\Edge\…</code>):</p>
+<pre tabindex="0" aria-label="Windows policy example"><code>[HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome\3rdparty\extensions\EXTENSION_ID\policy]
+"mode"="balanced"
+
+[HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome\3rdparty\extensions\EXTENSION_ID\policy\popupAllowlist]
+"1"="intranet.example.com"</code></pre>
+  <p>Check it at <code>chrome://policy</code>. BunnyBlock picks up a changed policy without a restart.
+  Policies don't apply on Firefox for Android. The full admin guide, with macOS and Linux examples, is
+  <code>ENTERPRISE.md</code> in the BunnyBlock source; ask <a href="mailto:emailbunnyblock@gmail.com">emailbunnyblock@gmail.com</a> for a copy.</p>
+</section>
+
+<section id="faq" aria-labelledby="h-faq">
+  <h2 id="h-faq"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Questions and fixes</h2>
+
+  <details>
+    <summary>A site doesn't work properly. What do I do?</summary>
+    <p>Click the bunny and try <strong>Pause here › 1 hour</strong>, then reload. If the site works now, BunnyBlock was
+    in the way: switch <strong>Protect this site</strong> off (or try Permissive mode) and please
+    <a href="#report">report it</a> so we can fix it for everyone.</p>
+  </details>
+
+  <details>
+    <summary>A login or payment window won't open.</summary>
+    <p>Click <strong>Open it</strong> on the bunny balloon, or switch on <strong>Allow popups on this site</strong> in the
+    toolbar menu. Balanced mode lets most of these through; Strict mode is stricter about them.</p>
+  </details>
+
+  <details>
+    <summary>Chrome lists "Errors" under BunnyBlock in chrome://extensions. Is something broken?</summary>
+    <p>Usually not. BunnyBlock runs a small helper inside every page, so when a <em>page's own</em> script hits a problem,
+    Chrome sometimes files that error under BunnyBlock, even though the page caused it. Common examples mention
+    "Content Security Policy", "form-action" or a site's tracking pixel. If the page itself works, you can click
+    <strong>Clear all</strong> and ignore them.</p>
+    <p>If an error mentions <code>background.js</code> or BunnyBlock's settings page, or something doesn't work,
+    please send us the error text and the site's name.</p>
+  </details>
+
+  <details>
+    <summary>I still saw a popup or an ad.</summary>
+    <p>Make sure BunnyBlock is on and the site isn't paused or switched off (the toolbar menu shows this). Try Strict mode for
+    that site with <strong>Always use Strict on this site</strong>. Then use <strong>Something wasn't blocked?</strong> on the
+    log page to tell us about it.</p>
+  </details>
+
+  <details>
+    <summary>I didn't hear the beep.</summary>
+    <p>Check that <strong>Beep when a popup is blocked</strong> is on under Settings › Appearance and that your sound isn't muted.
+    It beeps at most once a second, and removing an ad layer is always silent. On Android the beep plays only if the page is allowed to play sound.</p>
+  </details>
+
+  <details>
+    <summary>It says it needs access to all websites. Why?</summary>
+    <p>Popups can come from any site, so BunnyBlock's helper has to be able to run on every page. It's used only to
+    stop popups and ad layers: it doesn't read what you type, your forms or your cookies, and it sends nothing.
+    If you see <strong>Allow on all websites</strong> in the menu or settings, click it to finish setting up.</p>
+  </details>
+
+  <details>
+    <summary>Does BunnyBlock download anything?</summary>
+    <p>Only one thing: every 4 days it fetches the public EasyList list of popup ad sites, so new ones get blocked.
+    Nothing about you or your browsing is sent with it, and it's used only as a list of site names, never run as code.
+    To turn it off, untick <strong>Keep the list up to date</strong> under Settings › Lists › Ad network list.
+    See the <a href="privacy.html">privacy policy</a> for the details.</p>
+  </details>
+
+  <details>
+    <summary>Can I use it with another ad blocker?</summary>
+    <p>Yes. BunnyBlock focuses on popups and page overlays, so it gets along with other blockers and with the blockers built
+    into Brave, Opera and Vivaldi. If a site misbehaves, turn one of them off for that site to see which one is responsible.</p>
+  </details>
+
+  <details>
+    <summary>Does it work on my iPhone, or on Chrome for Android?</summary>
+    <p>Not yet. On phones, BunnyBlock runs in Firefox for Android only. Chrome for Android doesn't support extensions.
+    Safari isn't available yet.</p>
+  </details>
+
+  <details>
+    <summary>How do I remove BunnyBlock?</summary>
+    <p>Open your browser's extensions page (<code>chrome://extensions</code>, or <code>about:addons</code> in Firefox) and click
+    <strong>Remove</strong>. Your settings and log are deleted with it.</p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <svg width="40" height="40" aria-hidden="true" focusable="false"><use href="#head"/></svg>
+  <p>Questions: <a href="mailto:emailbunnyblock@gmail.com">emailbunnyblock@gmail.com</a> ·
+  <a href="privacy.html">Privacy policy</a> · <a href="index.html">Home</a><br>
+  BunnyBlock is free software, provided as is, without warranty. Use it at your own risk.
+  This guide is for version 0.8, updated 12 December 2026.</p>
+</footer>
+</body>
+</html>
