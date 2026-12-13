@@ -92,13 +92,17 @@ with the site name and BunnyBlock's version and mode. Nothing is sent unless you
 
 <h2>Ads in streaming video</h2>
 <p>On the supported video site, the ad skipper looks only at the video player: whether it is showing an ad
-(its ad marker, "Sponsored" label or Skip button) and the ad's length. It doesn't read what you watch or search for, and stores and sends nothing.</p>
+(its ad marker, "Sponsored" label or Skip button) and the ad's length. It doesn't read what you watch or search for.
+Each skipped ad is counted in the blocked-items log and statistics described above, and nothing is sent anywhere.</p>
 
 <h2>What is stored, and where</h2>
-<p>Your settings (the on/off switches, the mode, the lists of sites where you allow popups or turn BunnyBlock off,
-and any pauses you started) and the downloaded
+<p>Your settings (the on/off switches, the mode, the lists of sites where you allow popups or notification requests,
+use Strict mode or turn BunnyBlock off, your own filter rules, and any pauses you started) and the downloaded
 ad-domain list live in your browser's local extension storage. The per-tab "blocked" counter is kept in
-memory and session storage and is erased when the tab closes. Removing the extension deletes all of it.</p>
+memory and session storage and is erased when the tab closes. Removing the extension deletes all of it.
+"Export settings" saves your settings to a file on your computer that only you choose where to keep; nothing is uploaded.
+If your organisation manages your browser, it can set the mode and site lists by policy; BunnyBlock only reads those
+values and sends nothing back.</p>
 
 <h2>Website access</h2>
 <p>The "read and change data on all websites" permission is needed only so the guard and overlay scripts
@@ -108,6 +112,6 @@ show the current site's name when you open it.</p>
 <h2>Contact</h2>
 <p>Questions or problems: <a href="mailto:emailbunnyblock@gmail.com">emailbunnyblock@gmail.com</a></p>
 
-<footer>Last updated: 12 December 2026. If this policy changes, the new version will be posted here with a new date.</footer>
+<footer>Last updated: 12 December 2026 (v0.8.1). If this policy changes, the new version will be posted here with a new date.</footer>
 </body>
 </html>
