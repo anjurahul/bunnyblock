@@ -226,7 +226,7 @@
 
   <div class="tip"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#head"/></svg>
     <p><strong>Is it working?</strong> Open any website and click the bunny. You should see the site's name,
-    a "blocked on this page" counter and a <strong>Protect this site</strong> switch.</p></div>
+    a green <strong>Protecting this site</strong> box with a "blocked on this page" counter.</p></div>
 </section>
 
 <section id="balloon" aria-labelledby="h-balloon">
@@ -267,12 +267,14 @@
   <h2 id="h-toolbar"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>The toolbar menu</h2>
   <p>Click the bunny in your toolbar to see what's happening on the page you're on:</p>
   <ul>
-    <li><strong>On / Off</strong> at the top turns BunnyBlock on or off on every site.</li>
-    <li><strong>Protect this site</strong> turns all protection off (or back on) for just this site.</li>
-    <li><strong>Allow popups on this site</strong> lets the site open new tabs while everything else stays protected.</li>
-    <li><strong>Allow notification requests</strong> lets the site ask to send you notifications.</li>
-    <li><strong>Pause here</strong> for <strong>1 hour</strong> or <strong>Until tab closes</strong>.</li>
-    <li><strong>Mode</strong>: Strict, Balanced or Permissive (see the next part).</li>
+    <li>A coloured box says what BunnyBlock is doing here: green <strong>Protecting this site</strong>,
+      amber <strong>Paused on this site</strong>, or red <strong>Not protecting this site</strong>.</li>
+    <li><strong>Pause on this site</strong>: <strong>For 1 hour</strong>, <strong>Until I close this tab</strong>
+      or <strong>Always</strong>. While a site is paused, <strong>Resume</strong> (or <strong>Turn back on</strong>)
+      brings protection back.</li>
+    <li><strong>More for this site</strong> opens two less common switches: <strong>Let this site open popups</strong>
+      (ads and overlays are still blocked) and <strong>Let this site ask to send notifications</strong>.</li>
+    <li>The tag at the top shows your mode, such as <strong>Strict mode</strong>. Click it to change the mode in Settings.</li>
     <li>Links to <strong>Settings</strong>, <strong>Log and stats</strong>, <strong>Report a problem</strong> and this <strong>Help</strong> page.</li>
   </ul>
   <p>Some changes need the page to reload. When they do, a <strong>Reload page to apply</strong> button appears.</p>
@@ -280,7 +282,8 @@
 
 <section id="modes" aria-labelledby="h-modes">
   <h2 id="h-modes"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Strict, Balanced or Permissive</h2>
-  <p>The mode says how hard BunnyBlock tries. Pick it in the toolbar menu or in Settings › Detection.
+  <p>The mode says how hard BunnyBlock tries. Change it in Settings › Detection
+  (or click the mode tag at the top of the toolbar menu).
   It applies the next time a page loads.</p>
   <div class="cards">
     <div class="card">
@@ -288,9 +291,9 @@
         <path d="M29 3l16 6v11c0 10-7 18-16 21C20 38 13 30 13 20V9z" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
         <use href="#head" x="16" y="9" width="26" height="26"/>
       </svg>
-      <h3>Strict</h3>
+      <h3>Strict <span class="pill">Recommended</span></h3>
       <p>Only real links and buttons may open new tabs. Removes more overlays and every notification request.
-      A few sites may need <strong>Open it</strong> on the balloon now and then.</p>
+      A few sites may need <strong>Open it</strong> on the balloon now and then. This is the starting mode.</p>
     </div>
     <div class="card">
       <svg width="76" height="58" viewBox="0 0 58 44" aria-hidden="true" focusable="false">
@@ -298,8 +301,9 @@
         <use href="#head" x="16" y="7" width="26" height="30"/>
         <path d="M45 6l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fbbf24"/>
       </svg>
-      <h3>Balanced <span class="pill">Recommended</span></h3>
-      <p>Stops popups and ad overlays while keeping sign-in and payment windows working. This is the starting mode.</p>
+      <h3>Balanced</h3>
+      <p>Stops popups and ad overlays while keeping sign-in and payment windows working. If you used BunnyBlock
+      before version 0.9 and never picked a mode, you stay on Balanced.</p>
     </div>
     <div class="card">
       <svg width="76" height="58" viewBox="0 0 58 44" aria-hidden="true" focusable="false">
@@ -313,20 +317,20 @@
     </div>
   </div>
   <div class="tip"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#head"/></svg>
-    <p><strong>One pesky site?</strong> Keep Balanced everywhere and tick <strong>Always use Strict on this site</strong>
-    in the toolbar menu just for that site.</p></div>
+    <p><strong>On Balanced but one site is pesky?</strong> Open <strong>More for this site</strong> in the toolbar
+    menu and tick <strong>Always use Strict on this site</strong>.</p></div>
 </section>
 
 <section id="pause" aria-labelledby="h-pause">
   <h2 id="h-pause"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Pause, or turn BunnyBlock off</h2>
   <p>If a site stops working properly, you can step BunnyBlock back a little at a time:</p>
   <ol>
-    <li><strong>Pause here</strong> in the toolbar menu, for 1 hour or until you close the tab. A pause ends by itself,
-      or click <strong>Resume</strong>. Settings › Lists › <em>Paused sites</em> shows every pause.</li>
-    <li><strong>Protect this site</strong> off, to turn BunnyBlock off on that site for good. It goes on the list
-      <em>Sites where BunnyBlock is off</em> in Settings.</li>
-    <li><strong>On / Off</strong> at the top of the menu, to stop all blocking everywhere. Your settings are kept,
-      and the toolbar icon shows "off".</li>
+    <li><strong>Pause on this site</strong> in the toolbar menu, <strong>For 1 hour</strong> or <strong>Until I close this tab</strong>.
+      A pause ends by itself, or click <strong>Resume</strong>. Settings › Lists › <em>Paused sites</em> shows every pause.</li>
+    <li><strong>Pause on this site</strong> › <strong>Always</strong>, to turn BunnyBlock off on that site for good. It goes on the list
+      <em>Sites where BunnyBlock is off</em> in Settings, and <strong>Turn back on</strong> in the toolbar menu undoes it.</li>
+    <li>Settings › <strong>BunnyBlock is on</strong>, to stop all blocking everywhere. Your settings are kept,
+      and the toolbar icon shows "off". We suggest leaving this on.</li>
   </ol>
 </section>
 
@@ -334,8 +338,8 @@
   <h2 id="h-notifications"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>"Allow notifications?" requests</h2>
   <p>Lots of sites ask to send you notifications the moment you arrive. BunnyBlock hides those requests:
   in Balanced and Permissive a site may only ask right after you click something on it, and in Strict it may never ask.</p>
-  <p>For sites whose notifications you actually want (your email or chat, say), switch on
-  <strong>Allow notification requests</strong> in the toolbar menu, or add the site under Settings › Lists ›
+  <p>For sites whose notifications you actually want (your email or chat, say), tick
+  <strong>Let this site ask to send notifications</strong> under <strong>More for this site</strong> in the toolbar menu, or add the site under Settings › Lists ›
   <em>Sites that may ask to send notifications</em>. Those sites may ask even in Strict mode.</p>
 </section>
 
@@ -353,7 +357,7 @@
     </tbody>
   </table></div>
   <p>Turn on only the ones you want. Each extra filter adds a small chance that a button goes missing on an unusual
-  site. If that happens, switch <strong>Protect this site</strong> off for that site.</p>
+  site. If that happens, choose <strong>Pause on this site</strong> in the toolbar menu.</p>
 </section>
 
 <section id="video" aria-labelledby="h-video">
@@ -456,15 +460,15 @@
 
   <details>
     <summary>A site doesn't work properly. What do I do?</summary>
-    <p>Click the bunny and try <strong>Pause here › 1 hour</strong>, then reload. If the site works now, BunnyBlock was
-    in the way: switch <strong>Protect this site</strong> off (or try Permissive mode) and please
+    <p>Click the bunny and try <strong>Pause on this site › For 1 hour</strong>, then reload. If the site works now, BunnyBlock was
+    in the way: choose <strong>Pause on this site › Always</strong> (or try Balanced mode) and please
     <a href="#report">report it</a> so we can fix it for everyone.</p>
   </details>
 
   <details>
     <summary>A login or payment window won't open.</summary>
-    <p>Click <strong>Open it</strong> on the bunny balloon, or switch on <strong>Allow popups on this site</strong> in the
-    toolbar menu. Balanced mode lets most of these through; Strict mode is stricter about them.</p>
+    <p>Click <strong>Open it</strong> on the bunny balloon, or tick <strong>Let this site open popups</strong> under
+    <strong>More for this site</strong> in the toolbar menu. Balanced mode lets most of these through; Strict mode is stricter about them.</p>
   </details>
 
   <details>
