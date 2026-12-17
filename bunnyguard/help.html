@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BunnyGuard AI help</title>
+<meta name="description" content="How to use BunnyGuard AI: the four modes, what the notices mean, and how to switch from Strict to another mode.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<!-- Static page: no scripts, no trackers, no web fonts. Source: bunnyguard/ in this repo. -->
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="name" href="./"><img src="logo.svg" width="30" height="30" alt=""> BunnyGuard AI</a>
+  <nav aria-label="BunnyGuard AI pages"><a href="./">About</a><a href="help.html" aria-current="page">Help</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+</div></header>
+<main>
+<h1>Help</h1>
+<p class="lead">Everything you need to use BunnyGuard AI, in a few minutes.</p>
+<ul class="toc">
+  <li><a href="#start">Getting started</a></li>
+  <li><a href="#modes">The four modes</a></li>
+  <li><a href="#switch">Change mode</a></li>
+  <li><a href="#alerts">When it finds an AI helper</a></li>
+  <li><a href="#stop">Stop AI now</a></li>
+  <li><a href="#allow">Allow a site</a></li>
+  <li><a href="#lock">Settings lock</a></li>
+  <li><a href="#warning">Chrome's install warning</a></li>
+  <li><a href="#limits">What it can't do</a></li>
+</ul>
+
+<h2 id="start">Getting started</h2>
+<ol class="steps">
+  <li><strong>Add it to your browser</strong> from the Chrome Web Store. Chrome shows a warning about reading your data
+  and the "debugger". <a href="#warning">Here's why</a>.</li>
+  <li><strong>A welcome page opens.</strong> You're already in <strong>Strict</strong> mode, and BunnyGuard AI is already
+  watching for AI helpers.</li>
+  <li><strong>Choose "Finish setup"</strong> on that page so Strict can pause pages and check your add-ons. A short note
+  explains each permission before your browser asks. You can do this later.</li>
+  <li><strong>Pin the button.</strong> Click the puzzle piece next to the address bar, then the pin next to BunnyGuard AI,
+  so you can see its alerts.</li>
+</ol>
+
+<h2 id="modes">The four modes</h2>
+<div class="note">
+  <p><strong>Strict is the default.</strong> It's the safest choice for most people. If it asks you too often, or a
+  site doesn't work as it should, you can step down to Balanced, Watch only or Starter at any time.
+  <a href="#switch">Here's how</a>.</p>
+</div>
+<div class="scroll"><table>
+  <thead><tr><th>Mode</th><th>Best for</th><th>What happens when an AI helper takes over a tab</th></tr></thead>
+  <tbody>
+    <tr class="def"><td>Strict <span class="tag">default</span></td><td>Most people. Anyone who wants to approve each important step.</td>
+      <td>The page is paused, and BunnyGuard AI asks you before a form is sent, a file downloads, a new tab opens, your
+      copy and paste is used, or the page goes to another site. Web pages can't call AI services, and new AI add-ons are
+      switched off until you say they're OK.</td></tr>
+    <tr><td>Balanced</td><td>People who use AI helpers often.</td>
+      <td>You get the alert and a note on the page, but nothing is paused. Known AI robot services are blocked, and you're
+      told when an AI add-on is installed.</td></tr>
+    <tr><td>Watch only</td><td>Seeing what's going on before deciding.</td>
+      <td>Everything is noted in the activity log and you're told about it, but nothing is blocked or paused.</td></tr>
+    <tr><td>Starter</td><td>The lightest touch, with no extra permissions.</td>
+      <td>A red "!" on the BunnyGuard AI button and a short chime. Known AI robot services are blocked.</td></tr>
+  </tbody>
+</table></div>
+<p class="small muted">Every mode shows the red "!" and keeps a local log. Banks, email, password managers and sign-in
+pages always get extra care, whatever the mode.</p>
+
+<h2 id="switch">Change mode</h2>
+<ol class="steps">
+  <li>Click the BunnyGuard AI button in your toolbar, then <strong>Settings</strong>.</li>
+  <li>Under <strong>Start with a preset</strong>, find the mode you want: Balanced, Watch only or Starter.</li>
+  <li>Click <strong>Use this</strong>. It takes effect straight away, and the mode you picked shows "In use".</li>
+</ol>
+<p>Your own lists of sites and trusted add-ons stay as they are. To go back, pick <strong>Strict</strong> the same way.
+If you set a settings passphrase, you'll need it to choose a lighter mode, but never to choose a stricter one.</p>
+
+<h2 id="alerts">When it finds an AI helper</h2>
+<ul>
+  <li><strong>The toolbar button shows a red "!".</strong> Open it to see which tab and when.</li>
+  <li><strong>A short chime plays</strong>, once. You can switch it off in Settings under "How we tell you".</li>
+  <li><strong>A note appears at the bottom of the page</strong> (Watch only, Balanced and Strict) with a Stop AI now button.</li>
+  <li><strong>In Strict, the page is paused</strong> with "We paused this page for you". Choose <strong>Carry on</strong>
+  if you asked an AI assistant to help, or <strong>Go back</strong> if you didn't.</li>
+</ul>
+<p>If you asked an AI assistant to do something for you, all is well: that's what you'll see. The alert matters when
+you didn't.</p>
+
+<h2 id="stop">Stop AI now</h2>
+<p>The red <strong>Stop AI now</strong> button in the toolbar popup, or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>,
+pauses every page where an AI helper was seen, switches off AI add-ons, ends any time-limited allowances and turns
+protection fully on. It never closes your tabs.</p>
+
+<h2 id="allow">Allow a site</h2>
+<p>Open the BunnyGuard AI button on the site and choose how long:</p>
+<ul>
+  <li><strong>Allow AI services here:</strong> for a site whose chat box or AI feature stopped working.</li>
+  <li><strong>Expect automation on this site:</strong> for a site where you use an AI helper or your own scripts on purpose.</li>
+</ul>
+<p>Choose 15 minutes, 1 hour or Always. Short ones end by themselves. To switch everything off for a while, use
+<strong>Pause for 1 hour</strong>.</p>
+
+<h2 id="lock">Settings lock</h2>
+<p>A passphrase stops an AI helper that is clicking around your browser from quietly turning BunnyGuard AI down. Set one
+on the Settings page under "Settings lock". You'll get a one-time recovery code: save it somewhere safe. Making
+things stricter never needs the passphrase.</p>
+
+<h2 id="warning">About Chrome's install warning</h2>
+<p>Chrome says BunnyGuard AI can "read and change your data" and use the "debugger". Chrome writes that message, and we
+can't change it. BunnyGuard AI needs it for one thing: asking Chrome <em>"is something controlling this tab right now?"</em>
+That's the only way to notice AI helpers like Claude in Chrome, because they work through that same connection.</p>
+<p>BunnyGuard AI never connects to your tabs, never reads your pages, and nothing leaves your computer.
+<a href="privacy.html">See the privacy policy</a>.</p>
+
+<h2 id="more">Other things you can do</h2>
+<ul>
+  <li><strong>Activity log:</strong> open it from the toolbar button to see what BunnyGuard AI noticed. Kept on your computer only.</li>
+  <li><strong>AI add-ons:</strong> on the Settings page, see which extensions look like AI agents, switch them off, or mark them trusted.
+  Well-known assistants such as Claude and ChatGPT are trusted unless you block them.</li>
+  <li><strong>Assistants built into the browser:</strong> Gemini in Chrome, Copilot in Edge and Leo in Brave are part of
+  the browser, so no extension can switch them off. Settings links to a short guide on turning them off yourself.</li>
+</ul>
+
+<h2 id="limits">What it can't do</h2>
+<ul>
+  <li>See apps on your computer outside the browser.</li>
+  <li>Tell which tool is controlling a tab: an AI helper, a testing tool and the browser's developer tools look the same.</li>
+  <li>Catch the very first click before its next check (on the page you're using, it checks every couple of seconds).</li>
+  <li>Work fully in Firefox or Safari, which don't offer the check it relies on.</li>
+</ul>
+<p>Still stuck? <a href="support.html">Get support</a>.</p>
+</main>
+<footer><div class="in">
+  <p>BunnyGuard AI is made by the team behind <a href="../">BunnyBlock</a>. It has no ads, no tracking and no accounts.
+  Questions: <a href="mailto:emailbunnyblock@gmail.com">emailbunnyblock@gmail.com</a> ·
+  <a href="https://buymeacoffee.com/bunnyblock">Buy us a coffee</a></p>
+  <p>Provided as is, without warranty. Use it at your own risk.</p>
+</div></footer>
+</body>
+</html>
