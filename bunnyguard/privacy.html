@@ -16,21 +16,28 @@
 </div></header>
 <main>
 <h1>Privacy policy</h1>
-<p class="muted">Last updated: 17 December 2026 (version 0.7.5)</p>
+<p class="muted">Last updated: 20 December 2026 (version 0.8.0)</p>
 
 <div class="note">
   <p><strong>The short version: BunnyGuard AI collects no data.</strong> It has no servers, no accounts, no ads and
   no analytics. It never sends anything about you or your browsing anywhere. Everything it keeps stays in your
-  browser, on your computer.</p>
+  browser, on your computer. Its checks, including the new personal info and hidden-instruction checks, all run on
+  your computer.</p>
 </div>
 
 <h2>What stays on your computer</h2>
 <ul>
   <li><strong>Your settings:</strong> your mode, your lists of sites, and the add-ons you marked as trusted or blocked.</li>
   <li><strong>The activity log:</strong> site names (like <code>example.com</code>), the names of AI services and
-  add-ons it noticed, what it did, and when. It never holds page content, full web addresses, anything you type,
-  form data, cookies or passwords. You choose how long entries are kept (1 to 90 days, 7 by default), you can
-  switch the log off, and you can clear it at any time.</li>
+  add-ons it noticed, what it did, and when. For the personal info guard it notes only the <em>kind</em> of data
+  (like "email address" or "card number") and the site it was going to, never the data itself. It never holds page
+  content, full web addresses, anything you type, form data, cookies or passwords. The log is encrypted with a key
+  made on your computer that can't be copied out. You choose how long entries are kept (1 to 90 days, 7 by default),
+  you can switch the log off, and you can clear it at any time. If you save an encrypted copy, it's locked with a
+  password you choose.</li>
+  <li><strong>Sites you've visited, as fingerprints:</strong> so the personal info question can say "a site you haven't
+  visited", BunnyGuard AI keeps salted fingerprints of site names (not the names themselves), at most 3,000. They
+  can't be turned back into a list of sites. "Forget them" in Settings erases them.</li>
   <li><strong>Settings lock:</strong> if you set a passphrase, only a scrambled (salted hash) copy of it and of your
   recovery code is kept, never the passphrase itself.</li>
   <li><strong>Alerts and short-lived notes about open tabs:</strong> the alerts in the toolbar popup, the red "!",
@@ -39,14 +46,38 @@
 </ul>
 <p>None of this is synced to your other devices or sent to us. Removing BunnyGuard AI deletes all of it.</p>
 
+<h2>What it looks at, only on your computer</h2>
+<p>These checks are off until you turn them on (or pick Balanced or Strict). What they see is used in that moment
+and then forgotten. It is never stored or sent anywhere.</p>
+<ul>
+  <li><strong>Personal info guard:</strong> just before a page sends something, BunnyGuard AI looks at what is about to
+  leave for email addresses, phone numbers, Social Security numbers, card numbers, passwords and API keys, so it can
+  ask you first.</li>
+  <li><strong>Secret leaks:</strong> on a page an AI helper is using, it looks at what the AI helper puts into a box, to
+  spot API keys, card numbers or passwords and ask whether to keep them.</li>
+  <li><strong>Hidden instructions:</strong> it reads page text to find text hidden from you that tells AI helpers what
+  to do, and can remove it.</li>
+</ul>
+
 <h2>What it never does</h2>
 <ul>
-  <li>It never reads the text, pictures or forms on your pages.</li>
-  <li>It never records your keystrokes or what you type.</li>
+  <li>It never stores or sends what's on your pages, what you type, or the personal info it checks.</li>
+  <li>It never records your keystrokes.</li>
   <li>It never connects to your tabs to control them.</li>
   <li>It never sells, shares or transfers any data, because it has none to share.</li>
-  <li>It never downloads code. Its lists of AI services ship inside the extension.</li>
+  <li>It never downloads code. Its lists ship inside the extension.</li>
 </ul>
+
+<h2>List updates</h2>
+<p>So it can recognise new AI services and agent tools between releases, BunnyGuard AI can download newer lists from
+this website once a day. It's a plain download of a public file: no cookies, no ID, and nothing about you or your
+browsing is sent. As with any web page, GitHub, which hosts this site, sees the IP address the download comes from.
+An update is used only if it carries BunnyGuard AI's digital signature, and it is data only, never code. You can
+switch list updates off in Settings.</p>
+
+<h2>If your organisation manages your browser</h2>
+<p>An IT admin can set a minimum protection level for BunnyGuard AI through the browser's managed settings. BunnyGuard
+AI reads those settings on your computer. It doesn't send anything to your organisation or to us.</p>
 
 <h2>Permissions, in plain words</h2>
 <div class="scroll"><table>
@@ -56,12 +87,14 @@
       like Claude in Chrome work. BunnyGuard AI never attaches to a tab, never sends commands and never reads pages.
       Chrome doesn't allow this one to be optional.</td></tr>
     <tr><td>Block content</td><td>Always</td><td>Blocks known AI agent services, using the browser's own filter.</td></tr>
-    <tr><td>Storage</td><td>Always</td><td>Keeps your settings and the activity log on your computer.</td></tr>
+    <tr><td>Storage</td><td>Always</td><td>Keeps your settings and the encrypted activity log on your computer, and reads
+      any minimum level your organisation set.</td></tr>
     <tr><td>Scripting, active tab, alarms</td><td>Always</td><td>Runs its own checks, shows the current site in its
       toolbar button, and runs the once-a-minute check and timers.</td></tr>
     <tr><td>Offscreen</td><td>Always</td><td>Plays the short alert chime. You can switch the chime off.</td></tr>
     <tr><td>Access to websites</td><td>Only when you allow it</td><td>Lets it show notes on the page, pause a page and
-      ask before a form is sent. It looks only for signs of automation, never at what's on the page.</td></tr>
+      ask before a form is sent. If you turn them on, it also lets it check what a page is about to send for personal
+      info and look for hidden instructions for AI. Everything is checked on your computer; nothing is kept or sent.</td></tr>
     <tr><td>Manage your extensions</td><td>Only when you allow it</td><td>Lists your add-ons, points out AI agents, and
       switches them off when you ask. It never removes an add-on.</td></tr>
     <tr><td>Watch network requests</td><td>Only when you allow it</td><td>Notes which AI services a page talks to, for
