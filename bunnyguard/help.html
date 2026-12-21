@@ -26,7 +26,7 @@
   <li><a href="#allow">Allow a site</a></li>
   <li><a href="#lock">Settings lock</a></li>
   <li><a href="#warning">Chrome's install warning</a></li>
-  <li><a href="#limits">What it can't do</a></li>
+  <li><a href="#limits">What it can't block</a></li>
 </ul>
 
 <h2 id="start">Getting started</h2>
@@ -124,13 +124,28 @@ That's the only way to notice AI helpers like Claude in Chrome, because they wor
   the browser, so no extension can switch them off. Settings links to a short guide on turning them off yourself.</li>
 </ul>
 
-<h2 id="limits">What it can't do</h2>
+<h2 id="limits">What BunnyGuard AI can't block</h2>
+<p>We'd rather you know the limits up front. A browser extension can only do so much:</p>
 <ul>
-  <li>See apps on your computer outside the browser.</li>
-  <li>Tell which tool is controlling a tab: an AI helper, a testing tool and the browser's developer tools look the same.</li>
-  <li>Catch the very first click before its next check (on the page you're using, it checks every couple of seconds).</li>
-  <li>Work fully in Firefox or Safari, which don't offer the check it relies on.</li>
+  <li><strong>AI helpers that drive Chrome from outside.</strong> Tools that work through the browser's developer
+  connection, like Claude in Chrome or testing tools such as Playwright and Puppeteer, are noticed: BunnyGuard AI warns
+  you and can pause the page. It can't stop each of their clicks or keystrokes one by one. The pause is a screen over
+  the page, not a lock, and it doesn't cut the AI helper's connection.</li>
+  <li><strong>Which tool is in control.</strong> An AI helper, a testing tool and Chrome's own developer tools look the same to it.</li>
+  <li><strong>The very first click.</strong> It checks every couple of seconds on the page you're using, so an AI
+  helper's first click can happen before it's noticed.</li>
+  <li><strong>Data sent outside the page.</strong> The personal info guard watches what web pages send. It can't see
+  data sent by background workers, live connections (WebSockets), other extensions, or an AI helper working through
+  the developer connection.</li>
+  <li><strong>Anything outside the browser.</strong> Apps on your computer, AI agents outside the browser, and
+  assistants built into the browser (Gemini in Chrome, Copilot in Edge, Leo in Brave) are out of its reach. See
+  <a href="#more">above</a> for turning the built-in ones off yourself.</li>
+  <li><strong>Being removed.</strong> Someone, or an AI helper with enough access, could remove BunnyGuard AI on the
+  extensions page. The settings lock stops protection being quietly turned down, not the extension being uninstalled.</li>
+  <li><strong>Firefox and Safari.</strong> It works fully in Chrome, Edge, Brave, Opera and Vivaldi on a computer.</li>
 </ul>
+<p>If the activity log shows little or nothing, that can mean BunnyGuard AI couldn't see it, not that nothing
+happened. Think of it as a smoke alarm, not a locked door.</p>
 <p>Still stuck? <a href="support.html">Get support</a>.</p>
 </main>
 <footer><div class="in">
