@@ -70,6 +70,12 @@ told which address was blocked, and it only asks the browser to close the tab if
 and at the size and style of page-sized layers. It does not read text you type, forms, cookies or page
 content, and stores nothing.</p>
 
+<h2>Tracker blocking</h2>
+<p>The tracker list (EasyPrivacy, by the EasyList authors) ships inside the extension and is never downloaded.
+Like the ad-network list, it is handed to your browser's built-in blocking engine, so BunnyBlock never sees which
+trackers a page tried to load, and nothing about them is sent anywhere. It is always on in Strict mode and a switch
+in Balanced and Permissive.</p>
+
 <h2>Annoyance filters</h2>
 <p>These ship inside the extension and are never downloaded. To apply the rules meant for one site, a page
 tells the extension's background which site it is on; the site name is looked up in memory and immediately
@@ -103,7 +109,7 @@ opens the page in a new tab; BunnyBlock sends nothing.</p>
 
 <h2>What is stored, and where</h2>
 <p>Your settings (the on/off switches, the mode, the lists of sites where you allow popups or notification requests,
-use Strict mode or turn BunnyBlock off, your own filter rules, and any pauses you started) and the downloaded
+let load trackers, use Strict mode or turn BunnyBlock off, your own filter rules, and any pauses you started) and the downloaded
 ad-domain list live in your browser's local extension storage. The per-tab "blocked" counter is kept in
 memory and session storage and is erased when the tab closes. Removing the extension deletes all of it.
 "Export settings" saves your settings to a file on your computer that only you choose where to keep; nothing is uploaded.
@@ -118,6 +124,6 @@ show the current site's name when you open it.</p>
 <h2>Contact</h2>
 <p>Questions or problems: <a href="mailto:emailbunnyblock@gmail.com">emailbunnyblock@gmail.com</a></p>
 
-<footer>Last updated: 17 December 2026 (v0.8.3). If this policy changes, the new version will be posted here with a new date.</footer>
+<footer>Last updated: 21 December 2026 (v0.10.0). If this policy changes, the new version will be posted here with a new date.</footer>
 </body>
 </html>
