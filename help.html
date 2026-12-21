@@ -164,6 +164,7 @@
     <li><a href="#pause">Pause or turn off</a></li>
     <li><a href="#notifications">Notification requests</a></li>
     <li><a href="#annoyances">Annoyance filters</a></li>
+    <li><a href="#trackers">Trackers</a></li>
     <li><a href="#video">Ads in streaming video</a></li>
     <li><a href="#log">Log and statistics</a></li>
     <li><a href="#report">Report a mistake</a></li>
@@ -292,8 +293,8 @@
         <use href="#head" x="16" y="9" width="26" height="26"/>
       </svg>
       <h3>Strict <span class="pill">Recommended</span></h3>
-      <p>Only real links and buttons may open new tabs. Removes more overlays and every notification request.
-      A few sites may need <strong>Open it</strong> on the balloon now and then. This is the starting mode.</p>
+      <p>Only real links and buttons may open new tabs. Removes more overlays and every notification request,
+      and blocks <a href="#trackers">trackers</a>. A few sites may need <strong>Open it</strong> on the balloon now and then. This is the starting mode.</p>
     </div>
     <div class="card">
       <svg width="76" height="58" viewBox="0 0 58 44" aria-hidden="true" focusable="false">
@@ -358,6 +359,23 @@
   </table></div>
   <p>Turn on only the ones you want. Each extra filter adds a small chance that a button goes missing on an unusual
   site. If that happens, choose <strong>Pause on this site</strong> in the toolbar menu.</p>
+</section>
+
+<section id="trackers" aria-labelledby="h-trackers">
+  <h2 id="h-trackers"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#bunny"/></svg>Trackers</h2>
+  <p>Many sites load hidden scripts that watch what you do: analytics such as Google Analytics, tracking pixels,
+  session recorders such as Hotjar, and error reporters such as Sentry. You never see them, but they record which
+  pages you visit and what you click.</p>
+  <p>BunnyBlock stops them with EasyPrivacy, a public tracker list by the EasyList authors. Your browser's built-in
+  filter does the blocking, so BunnyBlock still doesn't read your pages, and the list ships with each BunnyBlock
+  update (it is never downloaded on its own).</p>
+  <ul>
+    <li><strong>Strict mode</strong>: always on.</li>
+    <li><strong>Balanced and Permissive</strong>: off unless you turn on <strong>Block trackers</strong> in Settings › Detection.</li>
+  </ul>
+  <p>A few sites, often checkout or sign-in pages, misbehave without their tracker. Open the toolbar menu, choose
+  <strong>More for this site</strong> and tick <strong>Let this site load trackers</strong>, then reload. Ads and
+  popups stay blocked there. Settings › Lists › <em>Sites where trackers may load</em> shows every site you've allowed.</p>
 </section>
 
 <section id="video" aria-labelledby="h-video">
@@ -439,6 +457,7 @@
       <tr><td><code>popupAllowlist</code></td><td>list of sites</td><td>New tabs and popups may open; other protection stays on</td></tr>
       <tr><td><code>notifyAllowlist</code></td><td>list of sites</td><td>May ask to send notifications</td></tr>
       <tr><td><code>strictSites</code></td><td>list of sites</td><td>Always use Strict mode</td></tr>
+      <tr><td><code>trackerAllowlist</code></td><td>list of sites</td><td>Trackers may load; other protection stays on</td></tr>
       <tr><td><code>mode</code></td><td><code>strict</code>, <code>balanced</code> or <code>permissive</code></td><td>Mode for every site</td></tr>
       <tr><td><code>customRules</code></td><td>text, one rule per line</td><td>Filter rules, applied before each person's own</td></tr>
     </tbody>
