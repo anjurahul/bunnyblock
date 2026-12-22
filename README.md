@@ -18,4 +18,6 @@ BunnyGuard AI (the companion extension) has its own pages in `bunnyguard/`:
 They share `bunnyguard/style.css` (terracotta and cream). The header and footer are repeated in each page: change all four together.
 The privacy page must match PRIVACY.md and the store privacy answers in the bunnyblock-agent-guard repo.
 
+Both are [AI for Good](https://www.creativeamericanconsultants.com/ai-for-good) products from [Creative American Consultants, Inc.](https://www.creativeamericanconsultants.com)
+
 Support: emailbunnyblock@gmail.com
