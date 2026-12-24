@@ -16,12 +16,12 @@
 </div></header>
 <main>
 <h1>Privacy policy</h1>
-<p class="muted">Last updated: 22 December 2026 (version 0.8.0)</p>
+<p class="muted">Last updated: 24 December 2026 (version 0.10.0)</p>
 
 <div class="note">
   <p><strong>The short version: BunnyGuard AI collects no data.</strong> It has no servers, no accounts, no ads and
   no analytics. It never sends anything about you or your browsing anywhere. Everything it keeps stays in your
-  browser, on your computer. Its checks, including the new personal info and hidden-instruction checks, all run on
+  browser, on your computer. Its checks, including the personal info, company data and hidden-instruction checks, all run on
   your computer.</p>
 </div>
 
@@ -31,7 +31,7 @@
   <li><strong>The activity log:</strong> site names (like <code>example.com</code>), the names of AI services and
   add-ons it noticed, what it did, and when. For the personal info guard it notes only the <em>kind</em> of data
   (like "email address" or "card number") and the site it was going to, never the data itself. It never holds page
-  content, full web addresses, anything you type, form data, cookies or passwords. The log is encrypted with a key
+  content, full web addresses, file names, anything you type, form data, cookies or passwords. The log is encrypted with a key
   made on your computer that can't be copied out. You choose how long entries are kept (1 to 90 days, 7 by default),
   you can switch the log off, and you can clear it at any time. If you save an encrypted copy, it's locked with a
   password you choose.</li>
@@ -47,7 +47,8 @@
 <p>None of this is synced to your other devices or sent to us. Removing BunnyGuard AI deletes all of it.</p>
 
 <h2>What it looks at, only on your computer</h2>
-<p>These checks are off until you turn them on (or pick Balanced or Strict). What they see is used in that moment
+<p>These checks are off until you turn them on (or pick Balanced or Strict; the company data guard is separate, and only
+you or your organisation can turn it on). What they see is used in that moment
 and then forgotten. It is never stored or sent anywhere.</p>
 <ul>
   <li><strong>Personal info guard:</strong> just before a page sends something, BunnyGuard AI looks at what is about to
@@ -55,6 +56,9 @@ and then forgotten. It is never stored or sent anywhere.</p>
   ask you first.</li>
   <li><strong>Secret leaks:</strong> on a page an AI helper is using, it looks at what the AI helper puts into a box, to
   spot API keys, card numbers or passwords and ask whether to keep them.</li>
+  <li><strong>Company data guard:</strong> on AI sites like ChatGPT, Claude and Gemini, it looks at what you paste, drag in
+  or upload, just before the site gets it, for signs of company data (like confidential markings, customer lists,
+  passwords or source code). It doesn't open files. The activity log notes only the kind of data, the site and what you chose.</li>
   <li><strong>Hidden instructions:</strong> it reads page text to find text hidden from you that tells AI helpers what
   to do, and can remove it.</li>
 </ul>
@@ -77,7 +81,8 @@ switch list updates off in Settings.</p>
 
 <h2>If your organisation manages your browser</h2>
 <p>An IT admin can set a minimum protection level for BunnyGuard AI through the browser's managed settings. BunnyGuard
-AI reads those settings on your computer. It doesn't send anything to your organisation or to us.</p>
+AI reads those settings on your computer. An admin can also turn on the company data guard, add words that count as company
+data, and choose which AI sites are allowed. The activity log stays on your computer. It doesn't send anything to your organisation or to us.</p>
 
 <h2>Permissions, in plain words</h2>
 <div class="scroll"><table>
@@ -92,8 +97,10 @@ AI reads those settings on your computer. It doesn't send anything to your organ
     <tr><td>Scripting, active tab, alarms</td><td>Always</td><td>Runs its own checks, shows the current site in its
       toolbar button, and runs the once-a-minute check and timers.</td></tr>
     <tr><td>Offscreen</td><td>Always</td><td>Plays the short alert chime. You can switch the chime off.</td></tr>
-    <tr><td>Access to websites</td><td>Only when you allow it</td><td>Lets it show notes on the page, pause a page and
-      ask before a form is sent. If you turn them on, it also lets it check what a page is about to send for personal
+    <tr><td>Access to well-known AI sites</td><td>Always</td><td>Lets the company data guard check what you share on
+      sites like ChatGPT, Claude and Gemini. It does nothing until you or your organisation turn the guard on.</td></tr>
+    <tr><td>Access to all websites</td><td>Only when you allow it</td><td>Lets it show notes on the page, pause a page,
+      ask before a form is sent, and warn you before an uncensored AI site opens. If you turn them on, it also lets it check what a page is about to send for personal
       info and look for hidden instructions for AI. Everything is checked on your computer; nothing is kept or sent.</td></tr>
     <tr><td>Manage your extensions</td><td>Only when you allow it</td><td>Lists your add-ons, points out AI agents, and
       switches them off when you ask. It never removes an add-on.</td></tr>
