@@ -26,6 +26,8 @@
   <li><a href="#allow">Allow a site</a></li>
   <li><a href="#lock">Settings lock</a></li>
   <li><a href="#warning">Chrome's install warning</a></li>
+  <li><a href="#uncensored">Uncensored AI sites</a></li>
+  <li><a href="#company">Company data guard</a></li>
   <li><a href="#limits">What it can't block</a></li>
 </ul>
 
@@ -124,6 +126,24 @@ That's the only way to notice AI helpers like Claude in Chrome, because they wor
   the browser, so no extension can switch them off. Settings links to a short guide on turning them off yourself.</li>
 </ul>
 
+<h2 id="uncensored">Uncensored AI sites</h2>
+<p>In Strict and Balanced, BunnyGuard AI warns you before a known site that offers AI with its safety limits removed opens.
+Choose <strong>Go back</strong>, or <strong>Open anyway for 1 hour</strong>. You can add your own sites in Settings, under
+"AI services used by web pages".</p>
+
+<h2 id="company">Company data guard</h2>
+<p>Helps keep work data out of AI chatbots. When you paste, drag in or upload something on an AI site like ChatGPT, Claude,
+Gemini or Copilot, BunnyGuard AI checks it on your computer before the site gets it. It looks for confidential markings,
+customer or staff details, passwords and keys, internal addresses, spreadsheet rows, source code and your own list of company
+words. It can't look inside files, so every file counts.</p>
+<ol>
+  <li>Open Settings and turn on <strong>Check what I share with AI sites</strong>. It's off to begin with.</li>
+  <li>Choose <strong>Only log it</strong>, <strong>Ask me</strong> or <strong>Block it</strong>.</li>
+  <li>Add your company's own words, like project and customer names.</li>
+</ol>
+<p>If it asks and you choose <strong>Paste anyway</strong>, paste it again within a minute. IT admins can turn this on for
+everyone through the browser's managed settings; then it can't be turned down in Settings.</p>
+
 <h2 id="limits">What BunnyGuard AI can't block</h2>
 <p>We'd rather you know the limits up front. A browser extension can only do so much:</p>
 <ul>
@@ -137,6 +157,10 @@ That's the only way to notice AI helpers like Claude in Chrome, because they wor
   <li><strong>Data sent outside the page.</strong> The personal info guard watches what web pages send. It can't see
   data sent by background workers, live connections (WebSockets), other extensions, or an AI helper working through
   the developer connection.</li>
+  <li><strong>Company data shared another way.</strong> The company data guard can't see text typed by hand, "paste" buttons a
+  site draws itself, AI sites it doesn't know, or other browsers, and it may miss company data that has no tell-tale signs.</li>
+  <li><strong>New uncensored AI sites.</strong> The warning works from a list, so new ones can be missing. Private windows are
+  covered only if you allow the extension there.</li>
   <li><strong>Anything outside the browser.</strong> Apps on your computer, AI agents outside the browser, and
   assistants built into the browser (Gemini in Chrome, Copilot in Edge, Leo in Brave) are out of its reach. See
   <a href="#more">above</a> for turning the built-in ones off yourself.</li>
