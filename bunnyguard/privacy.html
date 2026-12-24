@@ -16,7 +16,7 @@
 </div></header>
 <main>
 <h1>Privacy policy</h1>
-<p class="muted">Last updated: 22 December 2026 (version 0.8.0)</p>
+<p class="muted">Last updated: 24 December 2026 (version 0.9.0)</p>
 
 <div class="note">
   <p><strong>The short version: BunnyGuard AI collects no data.</strong> It has no servers, no accounts, no ads and
@@ -57,6 +57,8 @@ and then forgotten. It is never stored or sent anywhere.</p>
   spot API keys, card numbers or passwords and ask whether to keep them.</li>
   <li><strong>Hidden instructions:</strong> it reads page text to find text hidden from you that tells AI helpers what
   to do, and can remove it.</li>
+  <li><strong>Uncensored AI warning (0.9.0):</strong> your browser's own filter compares the addresses you open with a list
+  kept on your computer. If one matches, the log notes the listed site's name, never the full address.</li>
 </ul>
 
 <h2>What it never does</h2>
@@ -86,13 +88,14 @@ AI reads those settings on your computer. It doesn't send anything to your organ
     <tr><td>Debugger</td><td>Always</td><td>Only to ask Chrome "is something controlling this tab?", which is how AI helpers
       like Claude in Chrome work. BunnyGuard AI never attaches to a tab, never sends commands and never reads pages.
       Chrome doesn't allow this one to be optional.</td></tr>
-    <tr><td>Block content</td><td>Always</td><td>Blocks known AI agent services, using the browser's own filter.</td></tr>
+    <tr><td>Block content</td><td>Always</td><td>Blocks known AI agent services, and shows a warning before
+      known uncensored AI sites, using the browser's own filter.</td></tr>
     <tr><td>Storage</td><td>Always</td><td>Keeps your settings and the encrypted activity log on your computer, and reads
       any minimum level your organisation set.</td></tr>
     <tr><td>Scripting, active tab, alarms</td><td>Always</td><td>Runs its own checks, shows the current site in its
       toolbar button, and runs the once-a-minute check and timers.</td></tr>
     <tr><td>Offscreen</td><td>Always</td><td>Plays the short alert chime. You can switch the chime off.</td></tr>
-    <tr><td>Access to websites</td><td>Only when you allow it</td><td>Lets it show notes on the page, pause a page and
+    <tr><td>Access to websites</td><td>Only when you allow it</td><td>Lets it show the uncensored AI warning and notes on the page, pause a page and
       ask before a form is sent. If you turn them on, it also lets it check what a page is about to send for personal
       info and look for hidden instructions for AI. Everything is checked on your computer; nothing is kept or sent.</td></tr>
     <tr><td>Manage your extensions</td><td>Only when you allow it</td><td>Lists your add-ons, points out AI agents, and
